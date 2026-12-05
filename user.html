@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IsuruXsensi" />
+  <title>IsuruXsensi — iOS Edition</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%20400%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27bgGrad%27%20cx%3D%2750%25%27%20cy%3D%2720%25%27%20r%3D%2775%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23e1061c%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%234a0309%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23070709%27%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%27metalGrad%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%2F%3E%3Cstop%20offset%3D%2750%25%27%20stop-color%3D%27%23e5e7eb%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%239ca3af%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27redSlash%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%270%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ff1e42%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23ff6b81%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27url(%23bgGrad)%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27200%27%20r%3D%27145%27%20fill%3D%27none%27%20stroke%3D%27url(%23redSlash)%27%20stroke-width%3D%275%27%20opacity%3D%270.55%27%20transform%3D%27rotate(-18%20200%20200)%27%2F%3E%3Cpolygon%20points%3D%27118%2C118%20188%2C86%20154%2C242%20104%2C302%20128%2C236%27%20fill%3D%27url(%23metalGrad)%27%20stroke%3D%27%23ff1e42%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M188%2C154%20L305%2C126%20L282%2C172%20L212%2C188%20L294%2C218%20L266%2C272%20L145%2C294%20L175%2C252%20L242%2C240%20L164%2C208%20Z%27%20fill%3D%27url(%23metalGrad)%27%20stroke%3D%27%23ff1e42%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M78%2C248%20Q195%2C225%20325%2C135%27%20fill%3D%27none%27%20stroke%3D%27url(%23redSlash)%27%20stroke-width%3D%278%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E" />
+  <style>
+    :root {
+      --bg-main: #09090d;
+      --bg-card: rgba(18, 18, 26, 0.84);
+      --bg-card-inner: rgba(24, 24, 34, 0.9);
+      --border-subtle: rgba(255, 42, 75, 0.28);
+      --border-dim: rgba(255, 255, 255, 0.08);
+      --accent: #ff1e42;
+      --accent-glow: rgba(255, 30, 66, 0.36);
+      --safe-green: #2ee59d;
+      --warn-amber: #ffbe3b;
+      --text-main: #ffffff;
+      --text-muted: #8f92a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    #fire-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    [class*="netlify"], a[href*="netlify.com"], iframe[src*="netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.14), transparent 45%), rgba(9, 9, 13, 0.52);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+    }
+
+    #ios-block-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #07070a;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+
+    #remote-ban-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 7, 10, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 9990;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .sym-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .sym-slot svg {
+      display: block;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-dim);
+      background: rgba(12, 12, 18, 0.86);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      background: rgba(255, 30, 66, 0.15);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .metrics-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #d5d8e3;
+      background: rgba(20, 20, 29, 0.92);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-dim);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+    }
+
+    .heartbeat-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .heartbeat-svg {
+      width: 24px;
+      height: 12px;
+      stroke: var(--safe-green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 3px rgba(46, 229, 157, 0.55));
+      transition: stroke 0.25s ease, filter 0.25s ease;
+    }
+
+    .heartbeat-path {
+      stroke-dasharray: 46;
+      stroke-dashoffset: 0;
+      animation: ecgPulse 1.35s linear infinite;
+    }
+
+    @keyframes ecgPulse {
+      0% { stroke-dashoffset: 46; opacity: 0.65; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.85; }
+    }
+
+    .profile-strip-wrap {
+      padding: 10px 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .left-profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(18, 18, 27, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-dim);
+      border-radius: 999px;
+      padding: 4px;
+      transition: border-color 0.2s ease, padding 0.2s ease, background-color 0.2s ease;
+      max-width: calc(100vw - 28px);
+    }
+
+    .left-profile-pill.expanded {
+      padding: 4px 10px 4px 4px;
+      gap: 8px;
+      border-color: var(--border-subtle);
+      background: rgba(21, 21, 31, 0.95);
+    }
+
+    .profile-avatar-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1d1d29;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .profile-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .profile-expand-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #d6dae8;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .profile-expand-btn svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .left-profile-pill.expanded .profile-expand-btn {
+      transform: rotate(180deg);
+      color: var(--accent);
+      background: rgba(255, 30, 66, 0.14);
+      border-color: var(--border-subtle);
+    }
+
+    .profile-details-drawer {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .left-profile-pill.expanded .profile-details-drawer {
+      display: flex;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .profile-name-txt {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 130px;
+    }
+
+    .profile-sub-txt {
+      font-size: 9px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 130px;
+    }
+
+    .profile-edit-chip {
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(255, 30, 66, 0.2);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #login-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px 24px;
+    }
+
+    .logo-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff1e42, #3a040d);
+      padding: 3px;
+      box-shadow: 0 0 28px var(--accent-glow);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #140508;
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      margin-bottom: 5px;
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .edition-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 30, 66, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .auth-card {
+      width: 100%;
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-dim);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .input-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .key-input {
+      width: 100%;
+      background: rgba(11, 11, 16, 0.9);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 12px 13px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 11px;
+    }
+
+    .key-input.centered {
+      text-align: center;
+      letter-spacing: 1.3px;
+    }
+
+    .key-input:focus {
+      border-color: var(--accent);
+    }
+
+    .terms-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(14, 14, 20, 0.88);
+      border: 1px solid var(--border-dim);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #d0d3de;
+      margin-bottom: 13px;
+    }
+
+    .terms-row input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px var(--accent-glow);
+      transition: transform 0.12s ease;
+    }
+
+    .btn-google {
+      width: 100%;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #14161c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #1a1a24;
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:active, .btn-secondary:active, .btn-google:active {
+      transform: scale(0.98);
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-social {
+      background: rgba(15, 15, 22, 0.9);
+      border: 1px solid var(--border-dim);
+      color: #e4e6ef;
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .hwid-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 13px;
+    }
+
+    .error-msg {
+      color: #ff4d6a;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 9px;
+      font-weight: 600;
+      min-height: 16px;
+    }
+
+    #dashboard-screen {
+      display: none;
+      flex: 1;
+      padding: 12px 14px 86px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-active {
+      font-size: 10px;
+      color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 30, 66, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .tag-safe {
+      font-size: 11px;
+      color: var(--safe-green);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-dim);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .feature-card.active {
+      border-color: var(--border-subtle);
+    }
+
+    .feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .feature-name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #555;
+      flex-shrink: 0;
+    }
+
+    .feature-card.active .dot {
+      background: var(--safe-green);
+      box-shadow: 0 0 8px var(--safe-green);
+    }
+
+    .feature-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #252530;
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .range-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-dim);
+    }
+
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .range-header span:last-child {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .launch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .launch-btn {
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .launch-btn h4 {
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .launch-btn p {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .device-selector-btn {
+      width: 100%;
+      background: #0d0d12;
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 12px;
+      cursor: pointer;
+    }
+
+    .sensi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sensi-box {
+      background: #0d0d12;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .sensi-box label {
+      display: block;
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .sensi-box span {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .sensi-box.highlight span {
+      color: var(--accent);
+    }
+
+    .terminal-box {
+      background: #09090d;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #cbd0dc;
+    }
+
+    .terminal-box .comment {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.bottom {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 430px;
+      max-height: 80vh;
+      background: #14141b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.bottom .modal-sheet {
+      border-radius: 22px 22px 0 0;
+    }
+
+    .modal-field-label {
+      display: block;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .modal-text-input {
+      width: 100%;
+      background: #0b0b10;
+      border: 1px solid var(--border-dim);
+      border-radius: 11px;
+      padding: 11px 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 11px;
+    }
+
+    .avatar-preview-lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: #1c1c27;
+      border: 2px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-preview-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .model-option {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border-dim);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .model-option.selected {
+      color: var(--accent);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(13, 13, 18, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-dim);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b1b24;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fire-bg-canvas"></canvas>
+
+  <div id="ios-block-screen">
+    <h2 style="color:#ff1e42; margin-bottom:10px;">iOS DEVICES ONLY</h2>
+    <p style="color:#9a9eb0; font-size:14px; max-width:300px; line-height:1.5;">
+      IsuruXsensi is exclusively engineered for Apple iOS (iPhone & iPad). Access from non-iOS platforms is restricted.
+    </p>
+  </div>
+
+  <!-- Live Remote Ban Screen -->
+  <div id="remote-ban-screen">
+    <div style="margin-bottom:10px;"><span class="sym-slot" data-icon="ban" data-size="38"></span></div>
+    <h2 style="color:#ff1e42; margin-bottom:8px;">ACCESS BANNED</h2>
+    <p style="color:#b4b8c7; font-size:13px; max-width:300px; line-height:1.5;">
+      Your account or license key has been suspended remotely. Contact support to restore access.
+    </p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- WhatsApp Number Popup Modal -->
+  <div class="modal-backdrop" id="whatsapp-modal" onclick="closeModalById(event, 'whatsapp-modal')">
+    <div class="modal-sheet" style="text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:12px; color:var(--text-muted); font-weight:700; margin-bottom:6px;">
+        <span class="sym-slot" data-icon="wa" data-size="15"></span>
+        <span>WHATSAPP NUMBER</span>
+      </div>
+      <div style="font-size:24px; font-weight:900; color:#fff; letter-spacing:1.2px; margin-bottom:14px;">0781404324</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn-secondary" onclick="copyWhatsAppNumber()">Copy Number</button>
+        <a href="https://wa.me/94781404324" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;">
+          <span class="sym-slot" data-icon="wa" data-size="16"></span>
+          <span>WhatsApp Chat</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sign-In Modal -->
+  <div class="modal-backdrop" id="google-modal" onclick="closeModalById(event, 'google-modal')">
+    <div class="modal-sheet" style="text-align:center;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px;">
+        <span class="sym-slot" data-icon="google" data-size="20"></span>
+        <span style="font-size:16px; font-weight:800; color:#fff;">Sign in with Google</span>
+      </div>
+      <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
+        Your Google account name and email will sync with your session.
+      </p>
+
+      <label class="modal-field-label" for="google-name-input">Google Account Name</label>
+      <input type="text" id="google-name-input" class="modal-text-input" placeholder="e.g. Player Name" />
+
+      <label class="modal-field-label" for="google-email-input">Gmail Address</label>
+      <input type="email" id="google-email-input" class="modal-text-input" placeholder="name@gmail.com" />
+
+      <label class="modal-field-label" for="google-photo-file">Profile Photo (Optional)</label>
+      <input type="file" id="google-photo-file" accept="image/*" class="modal-text-input" style="padding:8px; font-size:11px;" onchange="previewGooglePhoto(event)" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;">
+        <button type="button" class="btn-secondary" onclick="closeGoogleModal()">Cancel</button>
+        <button type="button" class="btn-primary" style="padding:11px; font-size:13px;" onclick="completeGoogleLogin()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div class="modal-backdrop" id="profile-edit-modal" onclick="closeModalById(event, 'profile-edit-modal')">
+    <div class="modal-sheet" style="text-align:center;">
+      <div style="font-size:15px; font-weight:800; color:#fff; margin-bottom:10px;">Edit Profile</div>
+
+      <div class="avatar-preview-lg" id="edit-avatar-preview">
+        <img id="edit-avatar-img" alt="Avatar Preview" />
+        <span id="edit-avatar-placeholder" class="sym-slot" data-icon="user" data-size="30"></span>
+      </div>
+
+      <label class="modal-field-label" for="edit-profile-name">Display Name</label>
+      <input type="text" id="edit-profile-name" class="modal-text-input" placeholder="Enter your name" />
+
+      <label class="modal-field-label" for="edit-profile-email">Email Address</label>
+      <input type="text" id="edit-profile-email" class="modal-text-input" placeholder="user@gmail.com" />
+
+      <label class="modal-field-label" for="edit-profile-photo">Change Profile Photo</label>
+      <input type="file" id="edit-profile-photo" accept="image/*" class="modal-text-input" style="padding:8px; font-size:11px;" onchange="previewEditedPhoto(event)" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:4px;">
+        <button type="button" class="btn-secondary" style="padding:10px;" onclick="closeProfileEditModal()">Cancel</button>
+        <button type="button" class="btn-secondary" style="padding:10px; color:#ff6b81;" onclick="resetProfileToDefault()">Reset</button>
+        <button type="button" class="btn-primary" style="padding:10px; font-size:12px;" onclick="saveProfileEdits()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="brand-mini">
+        <span>ISURU<span style="color:var(--accent)">X</span>SENSI</span>
+        <span class="brand-badge">iOS EDITION</span>
+      </div>
+
+      <div class="metrics-pill">
+        <span id="ping-display" style="color:var(--safe-green)">● --ms</span>
+        <span style="opacity:0.35">|</span>
+        <span id="fps-display">0 FPS</span>
+        <span class="heartbeat-wrap" title="Live Pulse">
+          <svg class="heartbeat-svg" id="heartbeat-svg" viewBox="0 0 36 16">
+            <path class="heartbeat-path" d="M1 8.5 H8.5 L11.2 4 L14.8 13.5 L18.2 2.5 L21.4 11.5 L24 8.5 H35" />
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div class="profile-strip-wrap">
+      <div class="left-profile-pill" id="left-profile-pill">
+        <button type="button" class="profile-avatar-btn" id="left-profile-avatar-btn" onclick="handleAvatarClick()" title="Profile">
+          <img id="left-profile-img" alt="Profile Avatar" />
+          <span id="left-profile-default-icon" class="sym-slot" data-icon="user" data-size="16"></span>
+        </button>
+
+        <div class="profile-details-drawer" id="left-profile-drawer">
+          <div class="profile-meta" onclick="handleProfileTextClick()">
+            <span class="profile-name-txt" id="left-profile-name">User Profile</span>
+            <span class="profile-sub-txt" id="left-profile-sub">Not signed in</span>
+          </div>
+          <button type="button" class="profile-edit-chip" onclick="openProfileEditModal()">Edit</button>
+        </div>
+
+        <button type="button" class="profile-expand-btn" id="left-profile-expand-btn" onclick="toggleProfileDrawer()" aria-label="Expand Profile" title="Expand Profile">
+          <svg viewBox="0 0 16 16">
+            <path d="M6 4l4 4-4 4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+      <div class="logo-ring">
+        <img id="profile-logo-img" class="logo-img" alt="IS Profile Logo" />
+      </div>
+      <div class="brand-title">ISURU<span>X</span>SENSI</div>
+      <div class="edition-pill">iOS EDITION</div>
+
+      <div class="auth-card" id="auth-box">
+        <div class="input-label">
+          <span class="sym-slot" data-icon="user" data-size="14"></span>
+          <span>Email Address</span>
+        </div>
+        <input type="email" id="email-input" class="key-input" placeholder="player@gmail.com" />
+
+        <div class="input-label">
+          <span class="sym-slot" data-icon="key" data-size="14"></span>
+          <span>License Key</span>
+        </div>
+        <input type="text" id="license-input" class="key-input centered" placeholder="ISURU-XXXX-XXXX-XXXX" style="text-transform:uppercase;" />
+
+        <label class="terms-row">
+          <input type="checkbox" id="terms-check" checked />
+          <span>I agree to <strong style="color:var(--accent)">Terms & Conditions</strong> and login.</span>
+        </label>
+
+        <button class="btn-primary" onclick="authenticateKey()">Authenticate Access →</button>
+
+        <button type="button" class="btn-google" onclick="openGoogleSignIn()">
+          <span class="sym-slot" data-icon="google" data-size="18"></span>
+          <span>Login with Google</span>
+        </button>
+
+        <div class="error-msg" id="login-error"></div>
+
+        <div class="social-row">
+          <button type="button" class="btn-social" onclick="openWhatsAppPopup()">
+            <span class="sym-slot" data-icon="wa" data-size="15"></span>
+            <span>WhatsApp</span>
+          </button>
+          <a href="https://discord.gg/HPhmMT9DV" target="_blank" rel="noopener noreferrer" class="btn-social">
+            <span class="sym-slot" data-icon="discord" data-size="15"></span>
+            <span>Discord Server</span>
+          </a>
+        </div>
+
+        <div class="hwid-footer">
+          Single-device HWID lock • ID: <span id="device-hwid"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard-screen">
+      <!-- TAB 1: HEADSHOT ENGINE -->
+      <div id="tab-engine" class="tab-pane active">
+        <div class="section-header">
+          <div class="section-title">HEADSHOT ENGINE</div>
+          <div class="tag-safe">
+            <span class="sym-slot" data-icon="shield" data-size="13"></span>
+            <span>SAFE</span>
+          </div>
+        </div>
+
+        <div class="feature-card active" id="card-aimbot">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="aimbot" data-size="14"></span>
+                <span>AIMBOT</span>
+              </div>
+              <div class="feature-desc">Locks aim curve assist during drag fire</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked onchange="toggleFeature('card-aimbot', 'Aimbot', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="range-wrap">
+            <div class="range-header">
+              <span>SENSITIVITY GAIN</span>
+              <span id="gain-val">98%</span>
+            </div>
+            <input type="range" min="1" max="100" value="98" oninput="document.getElementById('gain-val').innerText = this.value + '%'" />
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-recoil">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="recoil" data-size="14"></span>
+                <span>NO RECOIL</span>
+              </div>
+              <div class="feature-desc">Stabilizes vertical drag & weapon spread</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" onchange="toggleFeature('card-recoil', 'No Recoil', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-regedit">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="regedit" data-size="14"></span>
+                <span>REGEDIT iOS</span>
+              </div>
+              <div class="feature-desc">Increases touch sampling & response rate</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" onchange="toggleFeature('card-regedit', 'Regedit iOS', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-aimlock">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="aimlock" data-size="14"></span>
+                <span>AIMLOCK CONFIG</span>
+              </div>
+              <div class="feature-desc">Optimizes crosshair deceleration near target</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" onchange="toggleFeature('card-aimlock', 'Aimlock Config', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-card" id="card-autotrack">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="autotrack" data-size="14"></span>
+                <span>AUTO TRACK</span>
+              </div>
+              <div class="feature-desc">Smooths horizontal tracking sensitivity</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" onchange="toggleFeature('card-autotrack', 'Auto Track', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="feature-card" style="border-color: var(--border-subtle);">
+          <div class="feature-top">
+            <div class="feature-name">
+              <span class="sym-slot" data-icon="gamepad" data-size="15"></span>
+              <span>LAUNCH GAME CLIENT</span>
+            </div>
+            <span class="tag-active">AUTO LAUNCH</span>
+          </div>
+          <div class="launch-grid">
+            <div class="launch-btn" onclick="autoOpenGame('ff')">
+              <span class="sym-slot" data-icon="flame" data-size="24"></span>
+              <h4>FREE FIRE</h4>
+              <p>TAP TO OPEN</p>
+            </div>
+            <div class="launch-btn" onclick="autoOpenGame('ffmax')">
+              <span class="sym-slot" data-icon="bolt" data-size="24"></span>
+              <h4>FREE FIRE MAX</h4>
+              <p>TAP TO OPEN</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SENSI CALIBRATOR -->
+      <div id="tab-sensi" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">SENSI CALIBRATOR</div>
+          <div class="tag-safe">
+            <span class="sym-slot" data-icon="shield" data-size="13"></span>
+            <span>SAFE</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="feature-card active" id="card-sensi-ios" style="margin-bottom:0;">
+            <div class="feature-top">
+              <div class="feature-name" style="font-size:11px;">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="sliders" data-size="12"></span>
+                <span>SENSI iOS</span>
+              </div>
+              <label class="switch" style="transform:scale(0.85);">
+                <input type="checkbox" checked onchange="toggleFeature('card-sensi-ios', 'Sensi iOS', this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="feature-desc">Optimizes swipe curves</div>
+          </div>
+
+          <div class="feature-card active" id="card-optimize" style="margin-bottom:0;">
+            <div class="feature-top">
+              <div class="feature-name" style="font-size:11px;">
+                <span class="dot"></span>
+                <span class="sym-slot" data-icon="gauge" data-size="12"></span>
+                <span>OPTIMIZE</span>
+              </div>
+              <label class="switch" style="transform:scale(0.85);">
+                <input type="checkbox" checked onchange="toggleFeature('card-optimize', 'Optimize', this.checked)" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="feature-desc">Micro-drag touch aim</div>
+          </div>
+        </div>
+
+        <div class="feature-card" style="border-color: var(--border-subtle);">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="sym-slot" data-icon="device" data-size="15"></span>
+                <span>Device Sensi Calibrator</span>
+              </div>
+              <div class="feature-desc">iPhone 6s → 18 Pro Max Supported</div>
+            </div>
+            <span class="tag-active">WORKING ITEM</span>
+          </div>
+
+          <div style="font-size:10px; color:var(--text-muted); margin-top:12px; font-weight:700;">HARDWARE PRESET:</div>
+          <button class="device-selector-btn" onclick="openModelModal()">
+            <span id="selected-model-label">iPhone 16 / 17 Pro / Max • 120Hz ProMotion</span>
+            <span>▼</span>
+          </button>
+
+          <div class="sensi-grid">
+            <div class="sensi-box highlight"><label>GENERAL</label><span id="s-gen">196</span></div>
+            <div class="sensi-box"><label>RED DOT</label><span id="s-red">188</span></div>
+            <div class="sensi-box"><label>2X SCOPE</label><span id="s-2x">182</span></div>
+            <div class="sensi-box"><label>4X SCOPE</label><span id="s-4x">175</span></div>
+            <div class="sensi-box"><label>SNIPER</label><span id="s-snp">120</span></div>
+            <div class="sensi-box"><label>FREE LOOK</label><span id="s-free">165</span></div>
+          </div>
+
+          <div class="terminal-box" id="device-terminal">
+            <div class="comment">// iPhone 16 / 17 Pro / Max (120Hz ProMotion)</div>
+            Touch Delay: 0.04s (Ultra-Fast) • Tracking: Max (Level 14)<br/>
+            Haptic: Short / Fast • Recoil Damping: Active
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="sym-slot" data-icon="download" data-size="14"></span>
+                <span>DNS PROFILE 01 (.mobileconfig)</span>
+              </div>
+              <div class="feature-desc">IsuruXsensi Standard Low-Ping DoH</div>
+            </div>
+            <span class="tag-active">DNS 1</span>
+          </div>
+          <div class="terminal-box" style="margin:10px 0;">
+            <span style="color:var(--safe-green); font-weight:700;">100% Anti-Cheat Safe:</span> Native iOS DNS-over-HTTPS profile. Never modifies game files.
+          </div>
+          <button class="btn-primary" style="padding:11px; font-size:12px;" onclick="downloadDNSProfile(1)">
+            Download DNS Profile 01 (.mobileconfig)
+          </button>
+        </div>
+
+        <div class="feature-card" style="border-color: var(--border-subtle);">
+          <div class="feature-top">
+            <div>
+              <div class="feature-name">
+                <span class="sym-slot" data-icon="download" data-size="14"></span>
+                <span>DNS PROFILE 02 (.mobileconfig)</span>
+              </div>
+              <div class="feature-desc">IsuruXsensi Ultra-Fast Routing DoH</div>
+            </div>
+            <span class="tag-active">DNS 2</span>
+          </div>
+          <div class="terminal-box" style="margin:10px 0;">
+            <span style="color:var(--safe-green); font-weight:700;">Alternative Route:</span> Secondary encrypted DNS configuration for regional ping stability.
+          </div>
+          <button class="btn-secondary" onclick="downloadDNSProfile(2)">
+            Download DNS Profile 02 (.mobileconfig)
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 3: SETTINGS -->
+      <div id="tab-settings" class="tab-pane">
+        <div class="section-header">
+          <div class="section-title">SETTINGS</div>
+          <button onclick="logoutSession()" style="background:none; border:1px solid var(--border-subtle); color:var(--accent); padding:4px 10px; border-radius:8px; font-size:11px; font-weight:700;">Logout</button>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-top">
+            <div class="feature-name">
+              <span class="sym-slot" data-icon="user" data-size="15"></span>
+              <span>Profile & Session</span>
+            </div>
+            <button type="button" onclick="openProfileEditModal()" style="background:#1c1c26; color:#fff; border:1px solid var(--border-subtle); padding:4px 10px; border-radius:8px; font-size:10px; font-weight:800; cursor:pointer;">Edit Profile</button>
+          </div>
+          <div class="feature-desc" style="margin-top:8px; line-height:1.7;">
+            Name: <strong style="color:#fff;" id="settings-profile-name">User Profile</strong><br/>
+            Email: <strong style="color:#fff;" id="settings-profile-email">Not signed in</strong><br/>
+            Login Time: <strong style="color:#fff;" id="settings-login-time">-</strong><br/>
+            Moderator: <strong style="color:var(--warn-amber);" id="settings-mod-status">DISABLED</strong>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-name">
+            <span class="sym-slot" data-icon="key" data-size="14"></span>
+            <span>Active License Details</span>
+          </div>
+          <div class="feature-desc" style="margin-top:8px; line-height:1.7;">
+            Key: <strong style="color:#fff;" id="active-key-display">-</strong><br/>
+            Device HWID: <strong style="color:#fff;" id="active-hwid-display">-</strong><br/>
+            Status: <strong style="color:var(--safe-green);">AUTHORIZED (iOS EDITION)</strong>
+          </div>
+        </div>
+
+        <div id="moderator-panel-card" class="feature-card" style="display:none; border-color:rgba(255,190,59,0.45);">
+          <div class="feature-name" style="color:var(--warn-amber);">
+            <span class="sym-slot" data-icon="mod" data-size="14"></span>
+            <span>MODERATOR ACCESS ACTIVE</span>
+          </div>
+          <div class="feature-desc">Moderator controls enabled for this session.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav" id="bottom-nav" style="display:none;">
+      <button class="nav-btn active" onclick="switchTab('tab-engine', this)">
+        <span class="sym-slot" data-icon="engine" data-size="18"></span>
+        <span>ENGINE</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('tab-sensi', this)">
+        <span class="sym-slot" data-icon="device" data-size="18"></span>
+        <span>SENSI</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('tab-settings', this)">
+        <span class="sym-slot" data-icon="gear" data-size="18"></span>
+        <span>SETTINGS</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop bottom" id="model-modal" onclick="closeModalById(event, 'model-modal')">
+    <div class="modal-sheet">
+      <div style="font-size:14px; font-weight:800; margin-bottom:10px; color:var(--accent);">Select iPhone Hardware Preset</div>
+      <div id="model-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_RTDB_URL = "https://isuruxsensi-default-rtdb.firebaseio.com";
+    const USERS_STORE_KEY = "isuruxsensi_live_users_v1";
+    const PROFILE_STORAGE_KEY = "isuru_user_profile_v1";
+    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel("isuruxsensi_live_channel") : null;
+
+    let currentPing = 24;
+    let currentFps = 60;
+    let sessionState = {
+      id: null,
+      email: "",
+      name: "User Profile",
+      loginKey: "",
+      hwid: "",
+      loginTime: "",
+      sessionStartTs: Date.now(),
+      lastSeen: Date.now(),
+      ping: 24,
+      fps: 60,
+      banned: false,
+      moderator: false
+    };
+
+    (function injectUniqueSymbols() {
+      const icons = {
+        wa: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M16.9 14.3c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.1.1-.3.2-.5.1-.2-.1-.9-.3-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.4.1-.5.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#FFFFFF"/></svg>`,
+        google: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.53-.2-2.25H12v4.26h6.45c-.28 1.5-1.12 2.77-2.38 3.62v3.01h3.85c2.25-2.07 3.57-5.12 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.85-3.01c-1.07.72-2.44 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.11C3.25 21.31 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.25 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.62H1.27C.46 8.24 0 10.06 0 12s.46 3.76 1.27 5.38l3.98-3.11z"/><path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.27 6.62l3.98 3.11c.95-2.85 3.61-4.96 6.75-4.96z"/></svg>`,
+        discord: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="5" stroke="#8ea1e1" stroke-width="1.8"/><circle cx="9" cy="12" r="1.5" fill="#8ea1e1"/><circle cx="15" cy="12" r="1.5" fill="#8ea1e1"/><path d="M9 15.5c1 .8 2 1.2 3 1.2s2-.4 3-1.2" stroke="#8ea1e1" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+        user: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#a6abc0" stroke-width="2"/><path d="M4.5 19.5c0-3.3 3.35-5.5 7.5-5.5s7.5 2.2 7.5 5.5" stroke="#a6abc0" stroke-width="2" stroke-linecap="round"/></svg>`,
+        key: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="15" r="4" stroke="#ffbe3b" stroke-width="2"/><path d="M11.2 11.8L20 3M17 6l3 3M14.5 8.5l2.5 2.5" stroke="#ffbe3b" stroke-width="2" stroke-linecap="round"/></svg>`,
+        shield: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z" stroke="#2ee59d" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#2ee59d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        aimbot: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="#ff1e42" stroke-width="1.9"/><circle cx="12" cy="12" r="2" fill="#ff1e42"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#ff1e42" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+        recoil: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M5 17V7M5 12h14M15 8l4 4-4 4" stroke="#d5d9e8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        regedit: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#ff6b81" stroke-width="1.9"/><path d="M8 9h8M8 13h5M15 16l2-2 2 2" stroke="#ff6b81" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        aimlock: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.5" stroke="#ffbe3b" stroke-width="1.9"/><path d="M12 6v2.5M12 15.5V18M6 12h2.5M15.5 12H18" stroke="#ffbe3b" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+        autotrack: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M4 12h16M16 8l4 4-4 4M8 16l-4-4 4-4" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        gamepad: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><rect x="2.5" y="7" width="19" height="10" rx="5" stroke="#ff1e42" stroke-width="1.9"/><path d="M8 10v4M6 12h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.5" cy="11" r="1" fill="#ff1e42"/><circle cx="14.5" cy="13" r="1" fill="#ffffff"/></svg>`,
+        flame: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 3c2.5 3.3 5.5 5.4 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.5 1.2-4.4 2.5-5.8-.1 1.7.7 2.8 1.8 3.2-.4-2.8.4-5.3 1.2-7.2z" fill="rgba(255,30,66,0.22)" stroke="#ff1e42" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+        bolt: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M13.5 2L5 13h6l-1.5 9L19 11h-6l.5-9z" fill="rgba(255,190,59,0.2)" stroke="#ffbe3b" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+        sliders: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 17h16" stroke="#c8cde0" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="7" r="2.3" fill="#12121a" stroke="#ff1e42" stroke-width="1.9"/><circle cx="15" cy="17" r="2.3" fill="#12121a" stroke="#ff1e42" stroke-width="1.9"/></svg>`,
+        gauge: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M4.5 17.5a8 8 0 1 1 15 0" stroke="#c8cde0" stroke-width="1.9" stroke-linecap="round"/><path d="M12 12l4.5-3.5" stroke="#2ee59d" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="#2ee59d"/></svg>`,
+        device: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" stroke="#d5d9e8" stroke-width="1.9"/><path d="M10.5 18.5h3" stroke="#ff1e42" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+        download: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="#ff1e42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        ban: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ff1e42" stroke-width="2"/><path d="M6 6l12 12" stroke="#ff1e42" stroke-width="2" stroke-linecap="round"/></svg>`,
+        mod: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.8 6 6.2.8-4.5 4.3 1.1 6.2L12 15.8l-5.6 3 1.1-6.2L3 8.8l6.2-.8L12 2z" stroke="#ffbe3b" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+        engine: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+        gear: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="1.7"/></svg>`
+      };
+
+      document.querySelectorAll('.sym-slot').forEach((el) => {
+        const key = el.dataset.icon;
+        const size = Number(el.dataset.size || 15);
+        if (icons[key]) el.innerHTML = icons[key](size);
+      });
+    })();
+
+    (function renderISLogo() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+          <defs>
+            <radialGradient id="bgGrad" cx="50%" cy="20%" r="75%">
+              <stop offset="0%" stop-color="#e1061c"/>
+              <stop offset="55%" stop-color="#4a0309"/>
+              <stop offset="100%" stop-color="#070709"/>
+            </radialGradient>
+            <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#e5e7eb"/>
+              <stop offset="100%" stop-color="#9ca3af"/>
+            </linearGradient>
+            <linearGradient id="redSlash" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff1e42"/>
+              <stop offset="100%" stop-color="#ff6b81"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="400" fill="url(#bgGrad)"/>
+          <circle cx="200" cy="200" r="145" fill="none" stroke="url(#redSlash)" stroke-width="5" opacity="0.55" transform="rotate(-18 200 200)"/>
+          <polygon points="118,118 188,86 154,242 104,302 128,236" fill="url(#metalGrad)" stroke="#ff1e42" stroke-width="3"/>
+          <path d="M188,154 L305,126 L282,172 L212,188 L294,218 L266,272 L145,294 L175,252 L242,240 L164,208 Z" fill="url(#metalGrad)" stroke="#ff1e42" stroke-width="3"/>
+          <path d="M78,248 Q195,225 325,135" fill="none" stroke="url(#redSlash)" stroke-width="8" stroke-linecap="round"/>
+        </svg>`;
+      const img = document.getElementById('profile-logo-img');
+      if (img) img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    })();
+
+    (function startFireParticles() {
+      const canvas = document.getElementById('fire-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const sparks = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function createSpark(randomY = false) {
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : h + 10 + Math.random() * 30,
+          r: 1.1 + Math.random() * 2.4,
+          vy: 0.55 + Math.random() * 1.45,
+          vx: (Math.random() - 0.5) * 0.7,
+          phase: Math.random() * Math.PI * 2,
+          life: 0.45 + Math.random() * 0.55,
+          huePick: Math.random()
+        };
+      }
+
+      const totalSparks = Math.min(65, Math.max(32, Math.floor(window.innerWidth / 12)));
+      for (let i = 0; i < totalSparks; i++) sparks.push(createSpark(true));
+
+      function drawSparks() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          s.y -= s.vy;
+          s.phase += 0.04;
+          s.x += s.vx + Math.sin(s.phase) * 0.35;
+          const progress = Math.max(0, Math.min(1, s.y / h));
+          const alpha = Math.sin(progress * Math.PI) * s.life * 0.8;
+
+          if (s.y < -15 || s.x < -20 || s.x > w + 20) {
+            sparks[i] = createSpark(false);
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.huePick > 0.72
+            ? `rgba(255, 168, 52, ${alpha.toFixed(3)})`
+            : s.huePick > 0.32
+              ? `rgba(255, 58, 86, ${alpha.toFixed(3)})`
+              : `rgba(255, 30, 66, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSparks);
+      }
+      requestAnimationFrame(drawSparks);
+    })();
+
+    const STRICT_IOS_ONLY = true;
+    function checkIsIOS() {
+      const ua = navigator.userAgent;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (STRICT_IOS_ONLY && !isIOS) {
+        document.getElementById('ios-block-screen').style.display = 'flex';
+      }
+    }
+    checkIsIOS();
+
+    function setHeartbeatColor(rtt) {
+      const svg = document.getElementById('heartbeat-svg');
+      if (!svg) return;
+      if (rtt <= 60) {
+        svg.style.stroke = '#2ee59d';
+        svg.style.filter = 'drop-shadow(0 0 3px rgba(46, 229, 157, 0.55))';
+      } else if (rtt <= 120) {
+        svg.style.stroke = '#ffbe3b';
+        svg.style.filter = 'drop-shadow(0 0 3px rgba(255, 190, 59, 0.55))';
+      } else {
+        svg.style.stroke = '#ff4d6a';
+        svg.style.filter = 'drop-shadow(0 0 3px rgba(255, 77, 106, 0.55))';
+      }
+    }
+
+    async function measureNetworkPing() {
+      const pingEl = document.getElementById('ping-display');
+      const start = performance.now();
+      try {
+        await fetch(window.location.href + (window.location.href.includes('?') ? '&' : '?') + 'ping=' + Date.now(), {
+          method: 'HEAD',
+          cache: 'no-store'
+        });
+        currentPing = Math.max(1, Math.round(performance.now() - start));
+      } catch {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        currentPing = conn && conn.rtt ? Math.max(1, Math.round(conn.rtt)) : 28;
+      }
+      pingEl.innerText = `● ${currentPing}ms`;
+      pingEl.style.color = currentPing <= 60 ? '#2ee59d' : (currentPing <= 120 ? '#ffbe3b' : '#ff4d6a');
+      setHeartbeatColor(currentPing);
+    }
+    measureNetworkPing();
+    setInterval(measureNetworkPing, 3000);
+
+    let frameCount = 0;
+    let lastFpsTime = performance.now();
+    function measureFPS(now) {
+      frameCount++;
+      if (now - lastFpsTime >= 1000) {
+        currentFps = Math.min(120, Math.max(0, Math.round((frameCount * 1000) / (now - lastFpsTime))));
+        document.getElementById('fps-display').innerText = `${currentFps} FPS`;
+        frameCount = 0;
+        lastFpsTime = now;
+      }
+      requestAnimationFrame(measureFPS);
+    }
+    requestAnimationFrame(measureFPS);
+
+    let tempPhotoData = null;
+    let isProfileExpanded = false;
+
+    function toggleProfileDrawer(forceState) {
+      const pill = document.getElementById('left-profile-pill');
+      const btn = document.getElementById('left-profile-expand-btn');
+      if (!pill || !btn) return;
+      isProfileExpanded = typeof forceState === 'boolean' ? forceState : !isProfileExpanded;
+      pill.classList.toggle('expanded', isProfileExpanded);
+      btn.title = isProfileExpanded ? 'Collapse Profile' : 'Expand Profile';
+    }
+
+    function getUserProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return { signedIn: false, name: 'User Profile', email: 'Not signed in', avatar: null };
+    }
+
+    function saveUserProfile(profile) {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+      sessionState.name = profile.name || sessionState.name;
+      if (profile.email && profile.email !== 'Not signed in') {
+        sessionState.email = profile.email;
+      }
+      renderProfileUI();
+      pushLiveTelemetry();
+    }
+
+    function generateGoogleAvatarDataUrl(nameOrEmail) {
+      const letter = (nameOrEmail || 'U').trim().charAt(0).toUpperCase() || 'U';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+        <rect width="80" height="80" rx="40" fill="#1b2838"/>
+        <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#60a5fa" font-family="Arial, sans-serif" font-size="34" font-weight="700">${letter}</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function renderProfileUI() {
+      const p = getUserProfile();
+      const leftImg = document.getElementById('left-profile-img');
+      const leftDef = document.getElementById('left-profile-default-icon');
+      const leftName = document.getElementById('left-profile-name');
+      const leftSub = document.getElementById('left-profile-sub');
+      const setName = document.getElementById('settings-profile-name');
+      const setEmail = document.getElementById('settings-profile-email');
+      const setTime = document.getElementById('settings-login-time');
+      const setMod = document.getElementById('settings-mod-status');
+      const modPanel = document.getElementById('moderator-panel-card');
+      const banScreen = document.getElementById('remote-ban-screen');
+
+      if (p.avatar) {
+        leftImg.src = p.avatar;
+        leftImg.style.display = 'block';
+        if (leftDef) leftDef.style.display = 'none';
+      } else {
+        leftImg.removeAttribute('src');
+        leftImg.style.display = 'none';
+        if (leftDef) leftDef.style.display = 'inline-flex';
+      }
+
+      const displayName = p.name || 'User Profile';
+      const displayEmail = sessionState.email || p.email || 'Not signed in';
+
+      leftName.innerText = displayName;
+      leftSub.innerText = displayEmail;
+      if (setName) setName.innerText = displayName;
+      if (setEmail) setEmail.innerText = displayEmail;
+      if (setTime) setTime.innerText = sessionState.loginTime || '-';
+      if (setMod) setMod.innerText = sessionState.moderator ? 'ENABLED' : 'DISABLED';
+      if (modPanel) modPanel.style.display = sessionState.moderator ? 'block' : 'none';
+      if (banScreen) banScreen.style.display = sessionState.banned ? 'flex' : 'none';
+    }
+    renderProfileUI();
+
+    function handleAvatarClick() {
+      if (!isProfileExpanded) {
+        toggleProfileDrawer(true);
+        return;
+      }
+      openProfileEditModal();
+    }
+
+    function handleProfileTextClick() {
+      openProfileEditModal();
+    }
+
+    function openGoogleSignIn() {
+      const p = getUserProfile();
+      tempPhotoData = null;
+      document.getElementById('google-photo-file').value = '';
+      document.getElementById('google-name-input').value = p.name && p.name !== 'User Profile' ? p.name : '';
+      document.getElementById('google-email-input').value = p.email && p.email !== 'Not signed in' ? p.email : '';
+      document.getElementById('google-modal').style.display = 'flex';
+    }
+
+    function closeGoogleModal() {
+      document.getElementById('google-modal').style.display = 'none';
+    }
+
+    function previewGooglePhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { tempPhotoData = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function completeGoogleLogin() {
+      const rawName = (document.getElementById('google-name-input').value || '').trim();
+      const rawEmail = (document.getElementById('google-email-input').value || '').trim();
+      const derivedName = rawName || (rawEmail ? rawEmail.split('@')[0] : 'Google User');
+      const derivedEmail = rawEmail || `${derivedName.toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`;
+      const avatarUrl = tempPhotoData || generateGoogleAvatarDataUrl(derivedName || derivedEmail);
+
+      document.getElementById('email-input').value = derivedEmail;
+      saveUserProfile({ signedIn: true, name: derivedName, email: derivedEmail, avatar: avatarUrl });
+      toggleProfileDrawer(true);
+      closeGoogleModal();
+      showToast(`Google Account Ready: ${derivedEmail}`);
+    }
+
+    function openProfileEditModal() {
+      const p = getUserProfile();
+      tempPhotoData = p.avatar || null;
+      document.getElementById('edit-profile-name').value = p.name === 'User Profile' ? '' : (p.name || '');
+      document.getElementById('edit-profile-email').value = sessionState.email || (p.email === 'Not signed in' ? '' : (p.email || ''));
+      document.getElementById('edit-profile-photo').value = '';
+      updateEditModalPreview(tempPhotoData);
+      document.getElementById('profile-edit-modal').style.display = 'flex';
+    }
+
+    function closeProfileEditModal() {
+      document.getElementById('profile-edit-modal').style.display = 'none';
+    }
+
+    function updateEditModalPreview(imgSrc) {
+      const img = document.getElementById('edit-avatar-img');
+      const ph = document.getElementById('edit-avatar-placeholder');
+      if (imgSrc) {
+        img.src = imgSrc;
+        img.style.display = 'block';
+        if (ph) ph.style.display = 'none';
+      } else {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+        if (ph) ph.style.display = 'inline-flex';
+      }
+    }
+
+    function previewEditedPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        tempPhotoData = reader.result;
+        updateEditModalPreview(tempPhotoData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileEdits() {
+      const current = getUserProfile();
+      const newName = (document.getElementById('edit-profile-name').value || '').trim() || current.name || 'User';
+      const newEmail = (document.getElementById('edit-profile-email').value || '').trim() || current.email || 'Not signed in';
+      saveUserProfile({
+        signedIn: true,
+        name: newName,
+        email: newEmail,
+        avatar: tempPhotoData || current.avatar || generateGoogleAvatarDataUrl(newName)
+      });
+      closeProfileEditModal();
+      showToast('Profile Updated');
+    }
+
+    function resetProfileToDefault() {
+      tempPhotoData = null;
+      localStorage.removeItem(PROFILE_STORAGE_KEY);
+      renderProfileUI();
+      toggleProfileDrawer(false);
+      closeProfileEditModal();
+      showToast('Profile Reset');
+    }
+
+    function openWhatsAppPopup() {
+      document.getElementById('whatsapp-modal').style.display = 'flex';
+    }
+
+    function copyWhatsAppNumber() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('0781404324').catch(() => {});
+      }
+      showToast('Copied: 0781404324');
+    }
+
+    function closeModalById(e, id) {
+      if (e.target.id === id) document.getElementById(id).style.display = 'none';
+    }
+
+    function autoOpenGame(type) {
+      const schemes = type === 'ffmax'
+        ? ['freefiremax://', 'com.dts.freefiremax://']
+        : ['freefire://', 'freefireth://', 'com.dts.freefireth://'];
+
+      showToast(type === 'ffmax' ? 'Opening Free Fire MAX...' : 'Opening Free Fire...');
+      window.location.href = schemes[0];
+      if (schemes[1]) {
+        setTimeout(() => {
+          if (!document.hidden) window.location.href = schemes[1];
+        }, 700);
+      }
+    }
+
+    let deviceHWID = localStorage.getItem('isuru_hwid');
+    if (!deviceHWID) {
+      deviceHWID = 'IXS-' + Math.random().toString(36).substring(2, 7).toUpperCase() + '-' + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem('isuru_hwid', deviceHWID);
+    }
+    document.getElementById('device-hwid').innerText = deviceHWID;
+
+    function makeUserId(email) {
+      return 'u_' + btoa(email.toLowerCase()).replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+    }
+
+    function authenticateKey() {
+      const emailVal = (document.getElementById('email-input').value || '').trim();
+      const keyVal = (document.getElementById('license-input').value || '').trim().toUpperCase();
+      const termsOk = document.getElementById('terms-check').checked;
+      const errEl = document.getElementById('login-error');
+
+      if (!emailVal || !emailVal.includes('@')) {
+        errEl.innerText = 'Please enter a valid email address.';
+        return;
+      }
+      if (!keyVal) {
+        errEl.innerText = 'Please enter your license key.';
+        return;
+      }
+      if (!termsOk) {
+        errEl.innerText = 'Please agree to Terms & Conditions first.';
+        return;
+      }
+
+      errEl.innerText = '';
+      const prof = getUserProfile();
+      const nowStr = new Date().toLocaleString();
+
+      sessionState = {
+        id: makeUserId(emailVal),
+        email: emailVal,
+        name: prof.name && prof.name !== 'User Profile' ? prof.name : emailVal.split('@')[0],
+        loginKey: keyVal,
+        hwid: deviceHWID,
+        loginTime: nowStr,
+        sessionStartTs: Date.now(),
+        lastSeen: Date.now(),
+        ping: currentPing,
+        fps: currentFps,
+        banned: false,
+        moderator: false
+      };
+
+      saveUserProfile({
+        signedIn: true,
+        name: sessionState.name,
+        email: sessionState.email,
+        avatar: prof.avatar || generateGoogleAvatarDataUrl(sessionState.name)
+      });
+
+      enterDashboard(keyVal);
+    }
+
+    function enterDashboard(keyVal) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard-screen').style.display = 'block';
+      document.getElementById('bottom-nav').style.display = 'grid';
+      document.getElementById('active-key-display').innerText = keyVal;
+      document.getElementById('active-hwid-display').innerText = deviceHWID;
+      renderProfileUI();
+      pushLiveTelemetry();
+      showToast('Connected • iOS Edition Ready');
+    }
+
+    function logoutSession() {
+      location.reload();
+    }
+
+    function toggleFeature(cardId, name, state) {
+      const card = document.getElementById(cardId);
+      if (state) card.classList.add('active');
+      else card.classList.remove('active');
+      showToast(`${name}: ${state ? 'ENABLED' : 'DISABLED'}`);
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    }
+
+    async function pushLiveTelemetry() {
+      if (!sessionState.id) return;
+      sessionState.lastSeen = Date.now();
+      sessionState.ping = currentPing;
+      sessionState.fps = currentFps;
+
+      // Sync with local map & apply any remote controls from VIP main
+      try {
+        const map = JSON.parse(localStorage.getItem(USERS_STORE_KEY) || '{}');
+        const existing = map[sessionState.id];
+        if (existing) {
+          if (typeof existing.banned === 'boolean') sessionState.banned = existing.banned;
+          if (typeof existing.moderator === 'boolean') sessionState.moderator = existing.moderator;
+          if (existing.loginTime) sessionState.loginTime = existing.loginTime;
+          if (existing.sessionStartTs) sessionState.sessionStartTs = existing.sessionStartTs;
+        }
+        map[sessionState.id] = { ...sessionState };
+        localStorage.setItem(USERS_STORE_KEY, JSON.stringify(map));
+      } catch {}
+
+      // Sync with Firebase Realtime Database
+      if (FIREBASE_RTDB_URL) {
+        try {
+          const base = FIREBASE_RTDB_URL.replace(/\/$/, '');
+          const endpoint = `${base}/users/${encodeURIComponent(sessionState.id)}.json`;
+          const res = await fetch(endpoint, { cache: 'no-store' });
+          const remote = await res.json();
+          if (remote && typeof remote === 'object') {
+            if (typeof remote.banned === 'boolean') sessionState.banned = remote.banned;
+            if (typeof remote.moderator === 'boolean') sessionState.moderator = remote.moderator;
+            if (remote.loginTime) sessionState.loginTime = remote.loginTime;
+            if (remote.sessionStartTs) sessionState.sessionStartTs = remote.sessionStartTs;
+          }
+          await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sessionState)
+          });
+        } catch {}
+      }
+
+      if (channel) {
+        channel.postMessage({ type: 'USER_TELEMETRY', user: { ...sessionState } });
+      }
+      renderProfileUI();
+    }
+
+    if (channel) {
+      channel.onmessage = (ev) => {
+        if (ev.data && ev.data.type === 'USER_CONTROL_PATCH' && sessionState.id && ev.data.userId === sessionState.id) {
+          sessionState = { ...sessionState, ...ev.data.patch };
+          renderProfileUI();
+          showToast('Session updated live');
+        }
+      };
+    }
+
+    setInterval(pushLiveTelemetry, 2000);
+
+    const iphonePresets = [
+      {
+        name: 'iPhone 18 Pro / Pro Max • 120Hz ProMotion',
+        gen: 198, red: 192, x2: 185, x4: 178, snp: 125, free: 170,
+        note: 'Touch Delay: 0.03s (ProMotion X) • Tracking: Max (Level 15)'
+      },
+      {
+        name: 'iPhone 16 / 17 Pro / Max • 120Hz ProMotion',
+        gen: 196, red: 188, x2: 182, x4: 175, snp: 120, free: 165,
+        note: 'Touch Delay: 0.04s (Ultra-Fast) • Tracking: Max (Level 14)'
+      },
+      {
+        name: 'iPhone 14 / 15 Pro / Max • Dynamic Island 120Hz',
+        gen: 194, red: 186, x2: 180, x4: 172, snp: 118, free: 160,
+        note: 'Touch Delay: 0.05s (Ultra-Fast) • Tracking: Max (Level 13)'
+      },
+      {
+        name: 'iPhone 13 / 14 / 15 / 16 • Base/Plus 60Hz Retina',
+        gen: 200, red: 195, x2: 188, x4: 180, snp: 124, free: 175,
+        note: 'Touch Delay: 0.08s (60Hz Boost) • Tracking: Max (Level 12)'
+      },
+      {
+        name: 'iPhone 11 / 12 / Mini • Super Retina',
+        gen: 200, red: 196, x2: 190, x4: 184, snp: 130, free: 180,
+        note: 'Touch Delay: 0.09s (High Gain) • Tracking: Level 11'
+      },
+      {
+        name: 'iPhone X / XS / XR / SE 2/3 • 60Hz',
+        gen: 200, red: 198, x2: 192, x4: 186, snp: 135, free: 185,
+        note: 'Touch Delay: 0.10s (Legacy Curve) • Tracking: Level 10'
+      }
+    ];
+
+    let selectedPresetIdx = 1;
+
+    function openModelModal() {
+      const list = document.getElementById('model-list');
+      list.innerHTML = '';
+      iphonePresets.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'model-option' + (idx === selectedPresetIdx ? ' selected' : '');
+        div.innerHTML = `<span>${item.name}</span><span>${idx === selectedPresetIdx ? '✓' : ''}</span>`;
+        div.onclick = () => {
+          selectedPresetIdx = idx;
+          applyPreset(item);
+          document.getElementById('model-modal').style.display = 'none';
+        };
+        list.appendChild(div);
+      });
+      document.getElementById('model-modal').style.display = 'flex';
+    }
+
+    function applyPreset(p) {
+      document.getElementById('selected-model-label').innerText = p.name;
+      document.getElementById('s-gen').innerText = p.gen;
+      document.getElementById('s-red').innerText = p.red;
+      document.getElementById('s-2x').innerText = p.x2;
+      document.getElementById('s-4x').innerText = p.x4;
+      document.getElementById('s-snp').innerText = p.snp;
+      document.getElementById('s-free').innerText = p.free;
+      document.getElementById('device-terminal').innerHTML = `
+        <div class="comment">// ${p.name}</div>
+        ${p.note}<br/>
+        Haptic: Short / Fast • Recoil Damping: Active
+      `;
+      showToast('Sensitivity Calibrated');
+    }
+
+    function downloadDNSProfile(profileNum) {
+      const isSecond = profileNum === 2;
+      const serverUrl = isSecond ? 'https://dns.quad9.net/dns-query' : 'https://cloudflare-dns.com/dns-query';
+      const displayName = isSecond ? 'IsuruXsensi Ultra Gaming DNS 02' : 'IsuruXsensi Gaming DNS 01';
+      const identifier = isSecond ? 'com.isuruxsensi.dns.profile02' : 'com.isuruxsensi.dns.profile01';
+      const fileName = isSecond ? 'IsuruXsensi_DNS_02.mobileconfig' : 'IsuruXsensi_DNS_01.mobileconfig';
+
+      const mobileconfig = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerURL</key>
+        <string>${serverUrl}</string>
+      </dict>
+      <key>PayloadDescription</key>
+      <string>${displayName}</string>
+      <key>PayloadDisplayName</key>
+      <string>${displayName}</string>
+      <key>PayloadIdentifier</key>
+      <string>${identifier}</string>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key>
+      <string>${isSecond ? 'B2C3D4E5-F6A7-8901-BCDE-234567890ABC' : 'A1B2C3D4-E5F6-7890-ABCD-1234567890AB'}</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key>
+  <string>${displayName}</string>
+  <key>PayloadIdentifier</key>
+  <string>${identifier}.config</string>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>${isSecond ? '1A2B3C4D-5E6F-7081-92A3-B4C5D6E7F809' : 'F9E8D7C6-B5A4-3210-FEDC-BA9876543210'}</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+</dict>
+</plist>`;
+
+      const blob = new Blob([mobileconfig], { type: 'application/x-apple-aspen-config' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      showToast(`Downloaded ${fileName}`);
+    }
+  </script>
+</body>
+</html>
